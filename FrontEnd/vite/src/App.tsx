@@ -15,15 +15,18 @@
 //EX 13
 //import Checkbox from "./components/Ex13/ex13.tsx";
 //EX 14
-import Theme from "./components/Ex14/ex14.tsx";
+//import Theme from "./components/Ex14/ex14.tsx";
+
+import Ex17 from "./components/Ex17/ex17.tsx";
 import './App.css'
+//import Ex3 from "./components/Ex3/ex3.tsx";
 
 
 function App() {
 
   return (
       <>
-      <Theme></Theme>
+      <Ex17></Ex17>
       </>
   )
 }
