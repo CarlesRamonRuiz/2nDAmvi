@@ -9,8 +9,10 @@ thead{
 }
 td{
     border: solid 1px;
+    padding: 5px;
 }
 th{
     color: white;
+    font-size: 18px;
     border: solid 1px black;
 }
