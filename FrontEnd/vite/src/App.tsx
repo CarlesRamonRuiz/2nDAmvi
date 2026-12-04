@@ -17,7 +17,8 @@
 //EX 14
 //import Theme from "./components/Ex14/ex14.tsx";
 
-import Ex17 from "./components/Ex17/ex17.tsx";
+//import Ex17 from "./components/Ex17/ex17.tsx";
+import Ex27 from "./components/Ex27/ex27.tsx";
 import './App.css'
 //import Ex3 from "./components/Ex3/ex3.tsx";
 
@@ -26,7 +27,7 @@ function App() {
 
   return (
       <>
-      <Ex17></Ex17>
+      <Ex27></Ex27>
       </>
   )
 }

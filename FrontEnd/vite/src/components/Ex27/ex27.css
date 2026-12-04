@@ -1,0 +1,16 @@
+table{
+    background-color: white;
+    font-family: Arial;
+    border-collapse: collapse;
+    border: solid 1px;
+}
+thead{
+    background-color: darkorchid;
+}
+td{
+    border: solid 1px;
+}
+th{
+    color: white;
+    border: solid 1px black;
+}
