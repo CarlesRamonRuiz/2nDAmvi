@@ -1,6 +1,7 @@
 package com.example.agenda;
 
 public class Contacte {
+	private int id;
 	private String nom;
 	private String cognom;
 	private String adreca;
@@ -54,6 +55,15 @@ public class Contacte {
 
 	public void setData_naixement(String data_naixement) {
 		this.data_naixement = data_naixement;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public Contacte(int id, String nom, String cognom, String adreca, String telefon, String email, String data_naixement) {
+		this(nom, cognom, adreca, telefon, email, data_naixement);
+		this.id = id;
 	}
 
 	public Contacte(String nom, String cognom, String adreca, String telefon, String email, String data_naixement) {

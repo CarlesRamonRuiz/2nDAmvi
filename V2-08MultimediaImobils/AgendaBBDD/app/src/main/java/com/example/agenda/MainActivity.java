@@ -1,7 +1,10 @@
 package com.example.agenda;
 
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,28 +20,16 @@ public class MainActivity extends Activity {
     private static final int EDITAR_CONTACTE = 1;
     private ArrayList<Contacte> AgendaContactes = new ArrayList<Contacte>();
     private ListView lstOpcions;
+    private MiAgendaBBDD agendaBBDD;
+    private SQLiteDatabase db;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        //El if es el que s'executa per primera vegada quan s'obra la app
-        if (savedInstanceState == null) {
-            AgendaContactes.add(new Contacte("Carles", "Ramon Ruiz", "Carrer Copenhagen, n7, 1-1", "+34 676 76 67 76", "carlesramonruiz@gmail.com", "12-10-2007"));
-            AgendaContactes.add(new Contacte("Christian", "Mellado Martin", "Avinguda Copenhagen, n7, 4-3", "+34 692 30 44 31", "chmelladomarti@gmail.com", "12-10-2004"));
-        } else {
-            // Recuperem els contactes si Android ha recreat l'Activity.
-            int total = savedInstanceState.getInt("total");
-            for (int i = 0; i < total; i++) {
-                AgendaContactes.add(new Contacte(
-                        savedInstanceState.getString("nom" + i),
-                        savedInstanceState.getString("cognom" + i),
-                        savedInstanceState.getString("adreca" + i),
-                        savedInstanceState.getString("telefon" + i),
-                        savedInstanceState.getString("email" + i),
-                        savedInstanceState.getString("data" + i)));
-            }
-        }
+        agendaBBDD = new MiAgendaBBDD(this, "Agenda", null, 1);
+        db = agendaBBDD.getWritableDatabase();
+        carregarContactes();
 
         lstOpcions = (ListView) findViewById(R.id.lstOpcions);
         lstOpcions.setAdapter(new AdaptadorTitulares(this));
@@ -54,6 +45,20 @@ public class MainActivity extends Activity {
                 obrirContacte(-1);
             }
         });
+    }
+
+    private void carregarContactes() {
+        AgendaContactes.clear();
+        Cursor c = db.rawQuery("SELECT id, nom, cognom, adreca, telefon, email, data FROM agenda", null);
+        if (c != null && c.moveToFirst()) {
+            do {
+                AgendaContactes.add(new Contacte(c.getInt(0), c.getString(1), c.getString(2),
+                        c.getString(3), c.getString(4), c.getString(5), c.getString(6)));
+            } while (c.moveToNext());
+        }
+        if (c != null) {
+            c.close();
+        }
     }
 
     private void obrirContacte(int position) {
@@ -79,36 +84,26 @@ public class MainActivity extends Activity {
             String accio = data.getStringExtra("accio");
             if ("esborrar".equals(accio)) {
                 if (position >= 0 && position < AgendaContactes.size()) {
-                    AgendaContactes.remove(position);
+                    String[] args = new String[]{String.valueOf(AgendaContactes.get(position).getId())};
+                    db.delete("agenda", "id=?", args);
                 }
             } else {
-                Contacte contacte = new Contacte(data.getStringExtra("nom"),
-                        data.getStringExtra("cognom"), data.getStringExtra("adreca"),
-                        data.getStringExtra("telefon"), data.getStringExtra("email"),
-                        data.getStringExtra("data"));
+                ContentValues valors = new ContentValues();
+                valors.put("nom", data.getStringExtra("nom"));
+                valors.put("cognom", data.getStringExtra("cognom"));
+                valors.put("adreca", data.getStringExtra("adreca"));
+                valors.put("telefon", data.getStringExtra("telefon"));
+                valors.put("email", data.getStringExtra("email"));
+                valors.put("data", data.getStringExtra("data"));
                 if (position == -1) {
-                    AgendaContactes.add(contacte);
+                    db.insert("agenda", null, valors);
                 } else if (position >= 0 && position < AgendaContactes.size()) {
-                    AgendaContactes.set(position, contacte);
+                    String[] args = new String[]{String.valueOf(AgendaContactes.get(position).getId())};
+                    db.update("agenda", valors, "id=?", args);
                 }
             }
-            // Tornem a mostrar la llista amb les dades actualitzades.
+            carregarContactes();
             lstOpcions.setAdapter(new AdaptadorTitulares(this));
-        }
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putInt("total", AgendaContactes.size());
-        for (int i = 0; i < AgendaContactes.size(); i++) {
-            Contacte contacte = AgendaContactes.get(i);
-            outState.putString("nom" + i, contacte.getNom());
-            outState.putString("cognom" + i, contacte.getCognom());
-            outState.putString("adreca" + i, contacte.getAdreca());
-            outState.putString("telefon" + i, contacte.getTelefon());
-            outState.putString("email" + i, contacte.getEmail());
-            outState.putString("data" + i, contacte.getData_naixement());
         }
     }
 
