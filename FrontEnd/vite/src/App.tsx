@@ -20,7 +20,10 @@
 //import Ex17 from "./components/Ex17/ex17.tsx";
 //import Ex27 from "./components/Ex27/ex33.tsx";
 //import Ex28 from "./components/Ex28/ex28.tsx";
-import Ex33 from "./components/Ex33/ex33.tsx";
+//import Ex33 from "./components/Ex33/ex33.tsx";
+//import Ex38 from "./components/Ex38/Ex38.tsx";
+//import Ex39 from "./components/Ex39/Ex39.tsx";
+import Ex34 from "./components/Ex34/Ex34.tsx";
 import './App.css'
 //import Ex3 from "./components/Ex3/ex3.tsx";
 
@@ -29,7 +32,7 @@ function App() {
 
   return (
       <>
-      <Ex33></Ex33>
+      <Ex34></Ex34>
       </>
   )
 }
