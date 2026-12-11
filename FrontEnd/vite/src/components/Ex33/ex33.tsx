@@ -1,15 +1,20 @@
 import "./ex33.css"
-import {useState, useEffect, JSX} from "react";
+import {useState, useEffect, type JSX} from "react";
 import type { User } from "./ex33.ts"
-import axios from "axios";
+
 const URL_USERS: string = "https://jsonplaceholder.typicode.com/users/";
 function Taula (){
     const [user, setUser] = useState<User[]>([]);
+    const [carregar, setCarregar] = useState<boolean>(false);
     useEffect(function demanaFiles() {
-        axios.get<User[]>(URL_USERS).then(function desaFiles(resposta) {
-            setUser(resposta.data);
-        });
-    }, []);
+        if (!carregar){
+            return;
+        }
+        fetch(URL_USERS).then(function llegeixJson(response){return response.json()})
+            .then(function desaFiles(resposta) {
+                setUser(resposta);
+            });
+    }, [carregar]);
     function carregarFiles(): JSX.Element[] {
         const items: JSX.Element[] = [];
         for (const users of user) {
@@ -21,11 +26,14 @@ function Taula (){
         }
         return items;
     }
-    const [state, formAction] = useActionState(increment, 0);
+    function carregarTaula(){
+        setCarregar(true);
+    }
     return(
         <>
+
             <h1>Llista d'usuaris</h1>
-            <button formAction={formAc}>Enviar</button>
+            <button onClick={carregarTaula}>Carregar usuaris</button>
             <table>
                 <thead>
                 <tr>
