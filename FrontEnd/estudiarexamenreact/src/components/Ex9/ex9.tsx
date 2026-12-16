@@ -5,7 +5,7 @@ function Ex9(){
 
     function llistat(){
         for (const product of productes){
-            const li = <li key={product.id}> {product.nom} Preu: {product.preu} €</li>
+            const li = <li key={product.id}>{product.nom}, Preu: {product.preu} €</li>
             llista.push(li);
         }
         return llista;
@@ -14,7 +14,7 @@ function Ex9(){
     return(
         <>
     <h1>Llista de Productes</h1>
-    {llistat()}
+            <ol>{llistat()}</ol>
         </>
     );
 }

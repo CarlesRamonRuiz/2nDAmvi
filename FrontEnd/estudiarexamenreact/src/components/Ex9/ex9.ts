@@ -6,7 +6,17 @@ export interface producte {
 export const productes:producte[] = [
     {
         id:1,
-        nom:'Caca'
-        preu:67,3
+        nom:'Caca',
+        preu:67.8,
+    },
+    {
+        id:2,
+        nom:'Lefa',
+        preu:67.8,
+    },
+    {
+        id:3,
+        nom:'Mierda',
+        preu:33.3,
     },
     ]
