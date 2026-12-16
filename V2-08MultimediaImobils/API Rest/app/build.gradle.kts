@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.apirestcarles"
+    namespace = "com.example.apirest"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -38,6 +38,10 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    // Retrofit es una libreria muy poderosa para la realizacion de peticiones usando los verbos HTTP
+    implementation ("com.squareup.retrofit2:retrofit:2.9.0")
+    // gson que nos permitira serializar los datos que obtengamos
+    implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
