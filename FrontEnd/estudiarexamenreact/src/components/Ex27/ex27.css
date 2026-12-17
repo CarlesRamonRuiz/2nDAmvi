@@ -1,0 +1,12 @@
+table{
+    background-color: wheat;
+    border: black solid 2px;
+    border-collapse: collapse;
+    th{
+        border: black solid 2px;
+    }
+    td{
+        border: black solid 2px;
+        background-color: antiquewhite;
+    }
+}

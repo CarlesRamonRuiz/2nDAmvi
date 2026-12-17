@@ -23,9 +23,7 @@ function Ex11(){
     return(
         <>
     <h1>Llista de Productes</h1>
-            <div>
-                {<ol>{llistat()}</ol>
-            </div>
+                {visible && <ol>{llistat()}</ol>}
         <button onClick={mostrarOcultar}>Mostrar/Ocultar</button>
         </>
     );
