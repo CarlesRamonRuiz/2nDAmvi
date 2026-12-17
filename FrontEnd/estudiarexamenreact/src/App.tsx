@@ -10,11 +10,12 @@ import './App.css'
 //import Ex27 from "./components/Ex27/Ex27.tsx";
 //import Ex33 from "./components/Ex33/Ex33.tsx";
 //import Ex34 from "./components/Ex34/Ex34.tsx";
-import Ex38 from "./components/Ex38/Ex38.tsx";
+//import Ex38 from "./components/Ex38/Ex38.tsx";
+import Ex39 from "./components/Ex39/Ex39.tsx";
 function App() {
   return (
     <>
-        <Ex38></Ex38>
+        <Ex39></Ex39>
     </>
   )
 }
